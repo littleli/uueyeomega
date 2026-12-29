@@ -1,6 +1,10 @@
-# GitHub v0.1.0 draft release
+# GitHub v0.1.0 release record
 
 Repository: https://github.com/littleli/uueyeomega. Public source under the [MIT license](../../LICENSE), copyright Aleš Najmann. The Rust workspace is the repository root; the Wails reference, local build outputs, metadata and test artifacts were not imported.
+
+## Publication follow-up
+
+The owner subsequently authorized publication. [v0.1.0](https://github.com/littleli/uueyeomega/releases/tag/v0.1.0) is now published as a pre-release, with the original assets and tag unchanged. All 11 attachments were downloaded over fresh unauthenticated HTTP connections; all nine distributables matched SHA256SUMS and the release manifest. ZIP integrity and portable archive payload checks passed. Anonymous evidence is under `artifacts/public-v0.1.0/` (not committed). The draft-stage description below is historical; current public access has been established.
 
 ## Hosted results
 
@@ -19,7 +23,7 @@ The initial readiness run found a workflow path error: ARM64 packages were built
 
 ## Draft and assets
 
-[v0.1.0 draft pre-release](https://github.com/littleli/uueyeomega/releases/tag/untagged-7b810a84e70e41e35934) contains nine distributables:
+[v0.1.0 draft pre-release](https://github.com/littleli/uueyeomega/releases/tag/v0.1.0) contains nine distributables:
 
 - macOS ARM64 app ZIP.
 - Windows x64 MSVC installer and portable ZIP.

@@ -1,6 +1,6 @@
 # Platform support
 
-This page summarizes current development-build support. It is the maintained status page; older [validation reports](INDEX.md#validation-records) and [migration history](migration/PROGRESS.md) retain their original chronology and may describe gates that later closed. Packages are local development artifacts; public releases have not been published.
+This page summarizes current development-build support. It is the maintained status page; older [validation reports](INDEX.md#validation-records) and [migration history](migration/PROGRESS.md) retain their original chronology and may describe gates that later closed. The [v0.1.0 pre-release](https://github.com/littleli/uueyeomega/releases/tag/v0.1.0) is publicly available; it remains a preview rather than a declaration of full migration parity.
 
 | Platform | Available builds | Verification boundary |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Interactive Windows desktop acceptance, x64 Linux GNOME/KDE desktop validation, 
 
 ## Hosted builds
 
-The [v0.1.0 draft release record](validation/GITHUB_RELEASE_v0.1.0.md) records the first successful four-target workflow. The release is a draft pre-release, not yet published for anonymous downloads.
+The [v0.1.0 release record](validation/GITHUB_RELEASE_v0.1.0.md) records the first successful four-target workflow. The pre-release is published, and anonymous downloads of every attachment have been verified.
 
 ## Evidence
 

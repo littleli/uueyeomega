@@ -14,13 +14,16 @@ A desktop app for controlling WiZ lights on your local network. Adjust your ligh
 
 ## Install
 
-UuEyeOmega currently has **development builds**; public releases have not been published yet. If you have a build, choose the package for your operating system and processor:
+Download the [v0.1.0 pre-release](https://github.com/littleli/uueyeomega/releases/tag/v0.1.0) for your operating system and processor. These are preview builds.
 
-| Platform | Package | Installation |
+| Platform | Recommended download | Installation |
 | --- | --- | --- |
-| macOS, Apple Silicon | App bundle or ZIP | [Move the app to Applications](docs/INSTALL.md#macos) |
-| Windows, x64 | Installer or portable ZIP | [Install or run the portable app](docs/INSTALL.md#windows) |
-| Linux, x64 or ARM64 | AppImage, Debian package or portable archive | [Choose a Linux package](docs/INSTALL.md#linux) |
+| macOS, Apple Silicon | [App ZIP](https://github.com/littleli/uueyeomega/releases/download/v0.1.0/UuEyeOmega-0.1.0-macos-arm64.zip) | [macOS guide](docs/INSTALL.md#macos) |
+| Windows, x64 | [Installer](https://github.com/littleli/uueyeomega/releases/download/v0.1.0/UuEyeOmega-0.1.0-x86_64-pc-windows-msvc-setup.exe) | [Windows guide](docs/INSTALL.md#windows) |
+| Linux, x64 | [AppImage](https://github.com/littleli/uueyeomega/releases/download/v0.1.0/UuEyeOmega-0.1.0-x86_64.AppImage) | [Linux guide](docs/INSTALL.md#linux) |
+| Linux, ARM64 | [AppImage](https://github.com/littleli/uueyeomega/releases/download/v0.1.0/UuEyeOmega-0.1.0-aarch64.AppImage) | [Linux guide](docs/INSTALL.md#linux) |
+
+Portable archives, Debian packages and [SHA256 checksums](https://github.com/littleli/uueyeomega/releases/download/v0.1.0/SHA256SUMS) are also available on the release page.
 
 Windows builds are experimental; interactive desktop validation is still pending. See [platform support](docs/SUPPORT.md) for availability and compatibility notes.
 
