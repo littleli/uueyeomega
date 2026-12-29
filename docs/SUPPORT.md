@@ -4,10 +4,10 @@ This page summarizes current development-build support. It is the maintained sta
 
 | Platform | Available builds | Verification boundary |
 | --- | --- | --- |
-| macOS Apple Silicon | ARM64 review app and ZIP | Native controls, minimum-size layout, tray, dialogs, metadata and restart checks passed. Ad-hoc signed debug review build; not notarized. Intel macOS is not validated. |
-| Windows x64 | GNU cross-built installer and portable ZIP | Build, executable resources and package integrity checked. Native installer, tray, dialogs and persistence still await Windows execution; treat as experimental. Native MSVC packaging is prepared, not executed. |
+| macOS Apple Silicon | ARM64 app ZIP | Native controls, minimum-size layout, tray, dialogs, metadata and restart checks passed locally. The hosted optimized release build and signature checks pass; the downloaded executable also passed offline rendering. Ad-hoc signed, not notarized. Intel macOS is not validated. |
+| Windows x64 | MSVC installer and portable ZIP | Native hosted Windows build, all source tests, executable resources, installation, offline rendering and uninstall-preservation checks passed. Interactive tray/dialog/persistence acceptance remains pending; treat as experimental. Earlier GNU cross-builds remain local development artifacts. |
 | Linux ARM64 | Debian, AppImage and portable tar | Native Linux processes tested in isolated software-rendered XFCE/Weston, GNOME 43 and KDE 5.27/6 Wayland sessions. Packaged room edit/filter/restart, dialogs and tray/focus checks passed. |
-| Linux x64 | Debian, AppImage and portable tar | Installed rendering/startup, removal preserving configuration and portable/AppImage payload checks passed under emulation. Native x64 desktop/Wayland behavior remains unverified. |
+| Linux x64 | Debian, AppImage and portable tar | Native hosted x64 Debian installation/rendering, virtual X11 startup and AppImage smoke checks passed, supplementing earlier emulation. GNOME/KDE desktop behavior on x64 remains unverified. |
 
 Windows ARM64 has no verified build. Linux builds target Debian 12-compatible environments; older glibc, musl-based distributions and all GPU/desktop combinations are not certified. Linux AppImages were tested without FUSE using extraction; native FUSE mounting is a separate boundary.
 
@@ -17,7 +17,11 @@ Tray support depends on the desktop host. GNOME may require an extension; the ap
 
 ## Remaining acceptance work
 
-Native Windows execution, native x64 Linux desktop validation, Intel macOS and broader multi-monitor/HiDPI coverage remain open. Real-light discovery and refresh have been tested read-only; intentional physical-light writes remain a separate acceptance session. Software/simulated-device tests cover command behavior without changing lights. Public signing/notarization and hosted CI execution are separate release work.
+Interactive Windows desktop acceptance, x64 Linux GNOME/KDE desktop validation, Intel macOS and broader multi-monitor/HiDPI coverage remain open. Real-light discovery and refresh have been tested read-only; intentional physical-light writes remain a separate acceptance session. Software/simulated-device tests cover command behavior without changing lights. Hosted CI is now operational; public signing/notarization remains separate release work.
+
+## Hosted builds
+
+The [v0.1.0 draft release record](validation/GITHUB_RELEASE_v0.1.0.md) records the first successful four-target workflow. The release is a draft pre-release, not yet published for anonymous downloads.
 
 ## Evidence
 

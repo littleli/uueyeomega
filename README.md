@@ -22,7 +22,7 @@ UuEyeOmega currently has **development builds**; public releases have not been p
 | Windows, x64 | Installer or portable ZIP | [Install or run the portable app](docs/INSTALL.md#windows) |
 | Linux, x64 or ARM64 | AppImage, Debian package or portable archive | [Choose a Linux package](docs/INSTALL.md#linux) |
 
-Windows builds are experimental and still await native Windows validation. See [platform support](docs/SUPPORT.md) for availability and compatibility notes.
+Windows builds are experimental; interactive desktop validation is still pending. See [platform support](docs/SUPPORT.md) for availability and compatibility notes.
 
 ## First use
 

@@ -16,7 +16,7 @@ If discovery fails, check **System Settings → Privacy & Security → Local Net
 
 ## Windows
 
-Windows x64 builds remain experimental; native installation and desktop validation are pending.
+Windows x64 builds remain experimental. Native hosted installer/offline-render checks have passed; interactive desktop validation is still pending.
 
 For the installer, run the supplied `*-setup.exe` and follow its prompts. It installs for your user account, adds a Start Menu entry, and does not request administrator access. The current development package is unsigned, so Windows may display an unknown-publisher prompt.
 

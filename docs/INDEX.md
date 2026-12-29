@@ -32,6 +32,7 @@ Commands, source paths and evidence paths in these reports are relative to the p
 
 | Report | Coverage |
 | --- | --- |
+| [GitHub v0.1.0 draft](validation/GITHUB_RELEASE_v0.1.0.md) | First four-target hosted builds and draft assets |
 | [Native macOS](validation/NATIVE_MACOS_TEST.md) | Controls, lifecycle, tray and minimum-size layout |
 | [Windows native kit](validation/WINDOWS_NATIVE_TEST.md) | Prepared Windows installer/UI validation and pending execution |
 | [Linux desktop](validation/LINUX_DESKTOP_TEST.md) | XFCE/Weston installed desktop integrations |
