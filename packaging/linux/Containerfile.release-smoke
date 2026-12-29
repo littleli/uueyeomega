@@ -1,0 +1,5 @@
+ARG PACKAGER_IMAGE=localhost/uueyeomega-linux-x64-packager:latest
+FROM ${PACKAGER_IMAGE}
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends xvfb xauth libfontconfig1 libx11-6 libxcursor1 libxi6 libxrandr2 libxinerama1 libgl1 && rm -rf /var/lib/apt/lists/*
+ENV UUEYEOMEGA_DISPOSABLE_TEST_ENV=1
+CMD ["sleep", "infinity"]

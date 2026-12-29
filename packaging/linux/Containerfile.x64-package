@@ -1,0 +1,5 @@
+FROM docker.io/library/debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends python3 ca-certificates dpkg-dev desktop-file-utils libxkbcommon0 libxkbcommon-x11-0 libwayland-client0 xkb-data && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends squashfs-tools file && rm -rf /var/lib/apt/lists/*
+WORKDIR /work
+CMD ["python3", "scripts/package-linux.py", "--binary", "/work/dist/build-input/linux-amd64/uueyeomega"]

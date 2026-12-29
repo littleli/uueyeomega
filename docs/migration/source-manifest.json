@@ -1,0 +1,14 @@
+{
+  "main.go": "f47c0afca8e1cfe772e04ab1b7745fa111cb0fcec96778f21fc4ff854fc2bde6",
+  "lightservice.go": "846909c23e555d3bf1950e33cced9b416d4b8ff92d5bdb099451b829bbaed47e",
+  "lightservice_test.go": "4fe0d7852741f2e6c7f2e4f3fda20cc44c76dea03c64be6bd04cc1fab91f24ff",
+  "internal/wiz/client.go": "a1abeda838b1a76e0e47cc7a237a1b98c2f2df39bddd28543f5f49f5d54b4881",
+  "internal/wiz/client_test.go": "007adb81dcad5c79e0220a66f7e86a892a16c1aa1d17ef84400b7e956975dfc8",
+  "frontend/src/App.svelte": "25ba5f522765c8d757bb01ec8d9fd46ca0468e2dac7b4c56f8f68abfcb3f4470",
+  "frontend/src/themes/palettes.css": "db692ab36d125e9b395484d548c6493cd5763f0e5592a711a9161fb8804f0242",
+  "frontend/index.html": "ce9d73cadee275ad538deca997f43907ec75deb13105a72923b97b04fe754d39",
+  "build/Taskfile.yml": "40bc0f51dd85178008edb1fa4ef7419e547cf3ec68a60cabcaf578c9c4fb248a",
+  "build/darwin/Taskfile.yml": "4d1289a980ee19ad27e4af634e8ca9245a3dafadc0f1c985f52ed5a32a80a889",
+  "build/windows/Taskfile.yml": "8ec6a28965f5b7b2f640bb22d2cf6a4d2b567b663f3313d3cc1b5d53173f83d1",
+  "build/linux/Taskfile.yml": "ce84cca63f4b6a5aa0ab1015bff496e958aa65ddc104487bfab6b2778550dbf5"
+}

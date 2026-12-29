@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export PATH="$HERE/usr/bin:$PATH"
+export LD_LIBRARY_PATH="$HERE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export XKB_CONFIG_ROOT="${XKB_CONFIG_ROOT:-$HERE/usr/share/X11/xkb}"
+exec "$HERE/usr/bin/uueyeomega" "$@"

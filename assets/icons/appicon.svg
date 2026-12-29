@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+ <defs>
+  <linearGradient id="tile" x2="0.8" y2="1"><stop stop-color="#36343f"/><stop offset="1" stop-color="#1c1c21"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4d3ff"/><stop offset=".55" stop-color="#c6a1ef"/><stop offset="1" stop-color="#a5baf0"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#c6a1ef" stop-opacity=".2"/><stop offset="1" stop-color="#c6a1ef" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#tile)" stroke="#625a70" stroke-width="8"/>
+ <circle cx="512" cy="450" r="330" fill="url(#halo)"/>
+ <g fill="none" stroke="#d7b7f8" stroke-width="22" stroke-linecap="round">
+  <path d="M512 168v36M278 255l26 26M746 255l-26 26M216 442h36M772 442h36"/>
+ </g>
+ <path d="M423 660c0-59-22-81-59-121a201 201 0 1 1 296 0c-37 40-59 62-59 121z" fill="url(#glass)" stroke="#e9ddfa" stroke-width="12" stroke-linejoin="round"/>
+ <path d="M407 364c-32 26-46 60-45 95" fill="none" stroke="#fff7ff" stroke-opacity=".6" stroke-width="18" stroke-linecap="round"/>
+ <path d="M476 650v-99l-51-65m123 164v-99l51-65M451 504l31 23 30-23 30 23 31-23" fill="none" stroke="#5d4278" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M451 504l31 23 30-23 30 23 31-23" fill="none" stroke="#f8cfac" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="419" y="653" width="186" height="119" rx="27" fill="#4c435e" stroke="#d8c6f0" stroke-width="12"/>
+ <path d="M438 695h148m-148 36h148" stroke="#ac97c7" stroke-width="12" stroke-linecap="round"/>
+ <path d="M472 790h80" stroke="#eac3a6" stroke-width="24" stroke-linecap="round"/>
+</svg>

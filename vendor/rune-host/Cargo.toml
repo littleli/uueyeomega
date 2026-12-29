@@ -1,0 +1,327 @@
+# Vendored at 1363c42c1497a0cc8b4a48d333b6ef8428d38692; workspace inheritance normalized to the same pinned dependencies.
+
+["package"]
+"name" = "rune-host"
+"version" = "0.0.1"
+"edition" = "2024"
+"license" = "MIT"
+"description" = "Desktop and shared host layer (App, window/overlay hosts, OS platform backends, GPU facade, frame pacing, input translation, and desktop accessibility adapters) for Rune."
+"publish" = false
+
+["lib"]
+"doctest" = false
+
+["features"]
+"default" = ["a11y-tree", "accessibility", "cpu-boot", "dbus", "desktop-shell", "devtools", "headless", "json", "kde-blur", "layer-effects", "macos-standard-menus", "media", "metal-backend", "partial-damage", "png", "retained-paint", "text-edit", "text-full", "text-selection", "virtual-list", "web-video", "x11"]
+"a11y-tree" = ["dep:rune-a11y", "rune-el/a11y-tree", "rune-runtime/a11y-tree"]
+"accessibility" = ["a11y-tree", "rune-a11y?/macos", "rune-a11y?/windows", "rune-a11y?/linux", "rune-a11y?/android", "rune-el/accessibility", "rune-runtime/accessibility"]
+"alloc-sites" = ["procwatch/alloc-sites", "rune-gpu/test-gpu-counters", "rune-render-core/alloc-sites", "rune-render-fx?/alloc-sites"]
+"cpu-boot" = ["dep:rune-cpu-boot"]
+"dbus" = ["dep:rune-dbus", "rune-el/dbus", "rune-runtime/dbus"]
+"desktop-shell" = ["rune-el/desktop-shell", "rune-runtime/desktop-shell"]
+"devtools" = ["headless", "json", "rune-el/devtools", "rune-runtime/devtools"]
+"frame-profile" = ["dep:rune-json", "rune-el/frame-profile", "rune-render-core/frame-profile", "rune-render-fx?/frame-profile", "rune-runtime/frame-profile"]
+"headless" = ["rune-el/headless", "rune-runtime/headless"]
+"hot" = ["devtools", "rune-runtime/hot"]
+"json" = ["dep:rune-json", "rune-core/json", "rune-el/json", "rune-image/json", "rune-runtime/json"]
+"kde-blur" = ["rune-wayland/kde-blur"]
+"keys-overlay" = ["tooling"]
+"layer-effects" = ["rune-cpu-boot?/layer-effects", "rune-gpu/effects-shaders", "dep:rune-render-fx", "rune-render-core/uber-shaders", "rune-render-fx/uber-shaders"]
+"macos-background-cursor" = ["desktop-shell"]
+"macos-standard-menus" = ["desktop-shell"]
+"native-surface" = ["dep:rune-media-surface", "rune-el/media", "rune-render-core/media", "rune-render-fx?/media", "rune-runtime/media"]
+"media" = ["native-surface", "dep:rune-media-av"]
+"metal-backend" = ["rune-gpu/metal-backend", "rune-media-surface?/metal-backend", "rune-media-av?/metal-backend", "rune-render-core/metal-backend", "rune-render-fx?/metal-backend"]
+"native-file-dialog" = ["desktop-shell", "dbus", "rune-el/native-file-dialog"]
+"partial-damage" = ["rune-render-core/partial-damage"]
+"png" = ["text-full", "dep:rune-codecs", "rune-image/png", "rune-text/png", "rune-transfer/png"]
+"retained-paint" = ["rune-runtime/retained-paint"]
+"svg-text" = ["rune-image/svg-text"]
+"test-gpu-noop" = ["rune-gpu/test-gpu-noop", "rune-render-core/test-gpu-noop", "rune-render-fx?/test-gpu-noop"]
+"test-hooks" = ["a11y-tree", "dep:rune-codecs", "dep:rune-json", "rune-cpu-boot?/test-hooks", "rune-el/test-helpers", "dep:rune-render-fx", "rune-render-core/test-hooks", "rune-render-fx/test-hooks", "rune-runtime/test-helpers", "rune-text/test-hooks"]
+"text-compare" = ["png", "json"]
+"text-edit" = ["text-selection", "rune-el/text-edit", "rune-runtime/text-edit"]
+"text-full" = ["rune-text/text-full", "rune-runtime/text-full"]
+"text-selection" = ["rune-runtime/text-selection"]
+"tooling" = ["devtools", "headless", "rune-el/tooling", "rune-runtime/tooling"]
+"virtual-list" = ["rune-runtime/virtual-list"]
+"wasm-facade-bootstrap" = []
+"wayland-hdr10" = ["native-surface", "rune-gpu/effects-shaders"]
+"web-surface" = ["native-surface", "rune-media-surface?/web-surface"]
+"web-video" = ["media", "web-surface", "rune-media-surface?/web-video", "rune-media-av?/web-video", "rune-runtime/web-video"]
+"wgpu-metal-fallback" = []
+"windows-system-material" = ["desktop-shell", "rune-runtime/windows-system-material"]
+"x11" = ["dep:rune-x11", "rune-window/x11", "rune-transfer/x11"]
+
+["dependencies"]
+
+["dependencies"."bytemuck"]
+"version" = "1.25"
+"features" = ["min_const_generics"]
+
+["dependencies"."procwatch"]
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["dependencies"."raw-window-handle"]
+"version" = "0.6"
+
+["dependencies"."rune-a11y"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"optional" = true
+
+["dependencies"."rune-codecs"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"optional" = true
+
+["dependencies"."rune-core"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["dependencies"."rune-cpu-boot"]
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"optional" = true
+
+["dependencies"."rune-el"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["dependencies"."rune-gpu"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["dependencies"."rune-image"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["dependencies"."rune-json"]
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"optional" = true
+
+["dependencies"."rune-media-av"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"optional" = true
+
+["dependencies"."rune-media-surface"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"optional" = true
+
+["dependencies"."rune-motion"]
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["dependencies"."rune-paint"]
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["dependencies"."rune-present"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["dependencies"."rune-render-core"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["dependencies"."rune-render-fx"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"optional" = true
+
+["dependencies"."rune-runtime"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["dependencies"."rune-staging"]
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["dependencies"."rune-text"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"features" = ["lite-api"]
+
+["dependencies"."rune-transfer"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["target"]
+
+["target"."cfg(unix)"]
+
+["target"."cfg(unix)"."dependencies"]
+
+["target"."cfg(unix)"."dependencies"."libc"]
+"version" = "0.2.191"
+"default-features" = false
+"features" = ["std"]
+
+["target"."cfg(target_arch = \"wasm32\")"]
+
+["target"."cfg(target_arch = \"wasm32\")"."dependencies"]
+
+["target"."cfg(target_arch = \"wasm32\")"."dependencies"."js-sys"]
+"version" = "0.3"
+
+["target"."cfg(target_arch = \"wasm32\")"."dependencies"."rune-json"]
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["target"."cfg(target_arch = \"wasm32\")"."dependencies"."rune-window"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"features" = ["web"]
+
+["target"."cfg(target_arch = \"wasm32\")"."dependencies"."web-sys"]
+"version" = "0.3"
+"features" = ["Element", "HtmlCanvasElement", "Window"]
+
+["target"."cfg(target_vendor = \"apple\")"]
+
+["target"."cfg(target_vendor = \"apple\")"."dependencies"]
+
+["target"."cfg(target_vendor = \"apple\")"."dependencies"."rune-objc"]
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"features" = ["core-graphics", "foundation", "metal", "quartz-core"]
+
+["target"."cfg(target_os = \"macos\")"]
+
+["target"."cfg(target_os = \"macos\")"."dependencies"]
+
+["target"."cfg(target_os = \"macos\")"."dependencies"."rune-objc"]
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"features" = ["app-kit", "core-text", "core-video"]
+
+["target"."cfg(target_os = \"macos\")"."dependencies"."rune-window"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"features" = ["macos"]
+
+["target"."cfg(all(unix, not(target_os = \"macos\"), not(target_os = \"ios\"), not(target_os = \"android\")))"]
+
+["target"."cfg(all(unix, not(target_os = \"macos\"), not(target_os = \"ios\"), not(target_os = \"android\")))"."dependencies"]
+
+["target"."cfg(all(unix, not(target_os = \"macos\"), not(target_os = \"ios\"), not(target_os = \"android\")))"."dependencies"."rune-unix"]
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["target"."cfg(all(unix, not(target_os = \"macos\"), not(target_os = \"ios\"), not(target_os = \"android\")))"."dependencies"."rune-wayland"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"features" = ["wayland"]
+
+["target"."cfg(all(unix, not(target_os = \"macos\"), not(target_os = \"ios\"), not(target_os = \"android\")))"."dependencies"."rune-window"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"features" = ["wayland", "wayland-dlopen"]
+
+["target"."cfg(all(unix, not(target_os = \"macos\"), not(target_os = \"ios\"), not(target_os = \"android\")))"."dependencies"."rune-x11"]
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"optional" = true
+
+["target"."cfg(target_os = \"windows\")"]
+
+["target"."cfg(target_os = \"windows\")"."dependencies"]
+
+["target"."cfg(target_os = \"windows\")"."dependencies"."rune-win32"]
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+
+["target"."cfg(target_os = \"windows\")"."dependencies"."rune-window"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"features" = ["windows"]
+
+["target"."cfg(target_os = \"linux\")"]
+
+["target"."cfg(target_os = \"linux\")"."dependencies"]
+
+["target"."cfg(target_os = \"linux\")"."dependencies"."rune-dbus"]
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"optional" = true
+
+["dev-dependencies"]
+
+["dev-dependencies"."rune-runtime"]
+"default-features" = false
+"git" = "https://github.com/anomalyco/rune"
+"rev" = "1363c42c1497a0cc8b4a48d333b6ef8428d38692"
+"features" = ["test-helpers"]
+
+["lints"]
+"workspace" = true
+
+["workspace"]
+"resolver" = "3"
+
+["workspace"."lints"]
+
+["workspace"."lints"."rust"]
+"hidden_glob_reexports" = "allow"
+"unused_imports" = "allow"
+"unsafe_op_in_unsafe_fn" = "deny"
+"unused_must_use" = "deny"
+"unsafe_code" = "deny"
+
+["workspace"."lints"."rust"."unexpected_cfgs"]
+"level" = "warn"
+"check-cfg" = ["cfg(rune_wasm_split)"]
+
+["workspace"."lints"."clippy"]
+"await_holding_lock" = "deny"
+"await_holding_refcell_ref" = "deny"
+"dbg_macro" = "deny"
+"disallowed_methods" = "deny"
+"disallowed_types" = "deny"
+"expect_used" = "allow"
+"let_underscore_must_use" = "deny"
+"todo" = "warn"
+"undocumented_unsafe_blocks" = "deny"
+"unwrap_used" = "allow"
+"assertions_on_constants" = "allow"
+"chunks_exact_to_as_chunks" = "allow"
+"cloned_ref_to_slice_refs" = "allow"
+"collapsible_if" = "allow"
+"collapsible_match" = "allow"
+"enum_variant_names" = "allow"
+"field_reassign_with_default" = "allow"
+"large_enum_variant" = "allow"
+"len_zero" = "allow"
+"manual_is_multiple_of" = "allow"
+"manual_range_contains" = "allow"
+"needless_borrows_for_generic_args" = "allow"
+"needless_range_loop" = "allow"
+"ptr_arg" = "allow"
+"result_large_err" = "allow"
+"single_range_in_vec_init" = "allow"
+"too_many_arguments" = "allow"
+"type_complexity" = "allow"
+"wrong_self_convention" = "allow"

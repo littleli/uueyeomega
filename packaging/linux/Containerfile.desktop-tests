@@ -1,0 +1,11 @@
+ARG BUILDER_IMAGE=localhost/uueyeomega-linux-builder:latest
+FROM ${BUILDER_IMAGE}
+RUN apt-get update && apt-get install -y --no-install-recommends dbus-x11 xfce4-panel xfwm4 weston xdg-desktop-portal xdg-desktop-portal-gtk xvfb xauth xdotool imagemagick python3-dbus python3-gi python3-pyatspi at-spi2-core libgtk-3-bin procps psmisc && rm -rf /var/lib/apt/lists/*
+ENV UUEYEOMEGA_DISPOSABLE_TEST_ENV=1
+ENV DISPLAY=:99
+ENV XDG_RUNTIME_DIR=/tmp/uueyeomega-runtime
+ENV HOME=/tmp/uueyeomega-home
+ENV XDG_CURRENT_DESKTOP=XFCE
+ENV XDG_SESSION_TYPE=x11
+ENV NO_AT_BRIDGE=0
+CMD ["dbus-run-session", "--", "sh", "/work/scripts/linux-desktop-session.sh"]

@@ -1,0 +1,333 @@
+/* Classic retains the original palette and border widths. */
+:root {
+ --edge: 1px;
+ --tone-1: #10171b;
+ --tone-2: #e8eeea;
+ --tone-3: #d2eb95;
+ --tone-4: #141e22;
+ --tone-5: #293337;
+ --tone-6: #d7eda6;
+ --tone-7: #25351f;
+ --tone-8: #a6b595;
+ --tone-9: #7f9296;
+ --tone-10: #3c4949;
+ --tone-11: #253034;
+ --tone-12: #e5ece5;
+ --tone-13: #2c3b32;
+ --tone-14: #d9edae;
+ --tone-15: #2c383b;
+ --tone-16: #adbbb5;
+ --tone-17: #718781;
+ --tone-18: #cbe69b;
+ --tone-19: #8faaa6;
+ --tone-20: #d8eda8;
+ --tone-21: #213024;
+ --tone-22: #2a383b;
+ --tone-23: #97aaa5;
+ --tone-24: #91a19b;
+ --tone-25: #c7deaa;
+ --tone-26: #172226;
+ --tone-27: #30403f;
+ --tone-28: #d8eca8;
+ --tone-29: #becbc2;
+ --tone-30: #d6e5bb;
+ --tone-31: #111c20;
+ --tone-32: #3a4b49;
+ --tone-33: #e6ecdf;
+ --tone-34: #cee69d;
+ --tone-35: #ffbd69;
+ --tone-36: #d2e7ff;
+ --tone-37: #32413e;
+ --tone-38: #718a85;
+ --tone-39: #263a31;
+ --tone-40: #4b302d;
+ --tone-41: #ffd2c9;
+ --tone-42: #a5b8ab;
+ --tone-43: #d7e9a6;
+ --tone-44: #a7b9b0;
+ --tone-45: #819891;
+ --tone-46: #52614e;
+ --tone-47: #6d8580;
+ --tone-48: #1a272a;
+ --tone-49: #30413e;
+ --tone-50: #293a30;
+ --tone-51: #c5df96;
+ --tone-52: #9eafa3;
+ --tone-53: #bcccb2;
+}
+:root[data-theme="pastel"] {
+ color-scheme: light;
+ --edge: 2px;
+ --tone-1: #ededf0;
+ --tone-2: #282932;
+ --tone-3: #6553bd;
+ --tone-4: #e3e3e8;
+ --tone-5: #bfc0cb;
+ --tone-6: #d7c9f5;
+ --tone-7: #443272;
+ --tone-8: #635788;
+ --tone-9: #646571;
+ --tone-10: #b9bac6;
+ --tone-11: #e3def3;
+ --tone-12: #30303d;
+ --tone-13: #d9cef3;
+ --tone-14: #534087;
+ --tone-15: #bfc0ca;
+ --tone-16: #535462;
+ --tone-17: #676875;
+ --tone-18: #8865c7;
+ --tone-19: #626371;
+ --tone-20: #c6b5ec;
+ --tone-21: #34244e;
+ --tone-22: #c0c0cb;
+ --tone-23: #636472;
+ --tone-24: #686977;
+ --tone-25: #5d449b;
+ --tone-26: #f7f7f9;
+ --tone-27: #c4c3ce;
+ --tone-28: #6343a6;
+ --tone-29: #555462;
+ --tone-30: #624598;
+ --tone-31: #ededf2;
+ --tone-32: #bcbac9;
+ --tone-33: #30303a;
+ --tone-34: #8862cf;
+ --tone-35: #efb58f;
+ --tone-36: #b1c8f2;
+ --tone-37: #c6c4cf;
+ --tone-38: #676573;
+ --tone-39: #e0dbf1;
+ --tone-40: #f8d9df;
+ --tone-41: #92364e;
+ --tone-42: #696574;
+ --tone-43: #a183d2;
+ --tone-44: #5f5e6c;
+ --tone-45: #686573;
+ --tone-46: #aaa1be;
+ --tone-47: #6d6879;
+ --tone-48: #f5f4f8;
+ --tone-49: #c4c1ce;
+ --tone-50: #e5dcf6;
+ --tone-51: #9876cf;
+ --tone-52: #686370;
+ --tone-53: #67547e;
+}
+/* Clear edges for primary actions and selected navigation in the pastel theme. */
+:root[data-theme="pastel"] .primary { border: 2px solid #9876cf; }
+:root[data-theme="pastel"] nav button { border: 2px solid transparent; }
+:root[data-theme="pastel"] nav button.chosen { border-color: #b19bd8; }
+:root[data-theme="pastel"] button:hover:not(:disabled) { filter: brightness(0.97); }
+
+/* Dark pastel: neutral charcoal surfaces, lavender controls, 2-pixel edges. */
+:root[data-theme="pastel-dark"] {
+ color-scheme: dark;
+ --edge: 2px;
+ --tone-1: #1c1c21;
+ --tone-2: #eeeaf4;
+ --tone-3: #d4b7fa;
+ --tone-4: #242429;
+ --tone-5: #4b4855;
+ --tone-6: #cdb3ef;
+ --tone-7: #30213f;
+ --tone-8: #c6b3db;
+ --tone-9: #aaa5b5;
+ --tone-10: #666071;
+ --tone-11: #38333f;
+ --tone-12: #ece6f4;
+ --tone-13: #41354f;
+ --tone-14: #e0c6fb;
+ --tone-15: #514b5b;
+ --tone-16: #c0b9cb;
+ --tone-17: #aaa2b7;
+ --tone-18: #bfa8e7;
+ --tone-19: #b6afc2;
+ --tone-20: #d0b2f0;
+ --tone-21: #30203f;
+ --tone-22: #514b5c;
+ --tone-23: #b8b0c5;
+ --tone-24: #b2a8bf;
+ --tone-25: #d6b8f5;
+ --tone-26: #29292f;
+ --tone-27: #625a70;
+ --tone-28: #d7b7f8;
+ --tone-29: #d0c7dc;
+ --tone-30: #e0c8fb;
+ --tone-31: #202025;
+ --tone-32: #70647f;
+ --tone-33: #f0e8fa;
+ --tone-34: #c6a1ef;
+ --tone-35: #efbd99;
+ --tone-36: #adc7ef;
+ --tone-37: #5c5369;
+ --tone-38: #b0a5be;
+ --tone-39: #3d324c;
+ --tone-40: #4d303e;
+ --tone-41: #f8bed0;
+ --tone-42: #c3b7ce;
+ --tone-43: #d6b8f4;
+ --tone-44: #c5bbd0;
+ --tone-45: #b4a7c3;
+ --tone-46: #80708f;
+ --tone-47: #ada1bd;
+ --tone-48: #303036;
+ --tone-49: #625a70;
+ --tone-50: #453450;
+ --tone-51: #c4a0ed;
+ --tone-52: #b9aec6;
+ --tone-53: #d6bfeb;
+}
+
+:root[data-theme="pastel-dark"] .primary { border: 2px solid #ba94e2; }
+:root[data-theme="pastel-dark"] nav button { border: 2px solid transparent; }
+:root[data-theme="pastel-dark"] nav button.chosen { border-color: #9c7abd; }
+:root[data-theme="pastel-dark"] button:hover:not(:disabled) { filter: brightness(1.09); }
+
+/* neon-retro: dark, with 2-pixel edges and a complete palette. */
+:root[data-theme="neon-retro"] {
+ color-scheme: dark;
+ --edge: 2px;
+ --tone-1: #100b20;
+ --tone-2: #f4eaff;
+ --tone-3: #65f6ed;
+ --tone-4: #171029;
+ --tone-5: #54366b;
+ --tone-6: #ff72c8;
+ --tone-7: #2a1235;
+ --tone-8: #e6a4ed;
+ --tone-9: #b9a0d4;
+ --tone-10: #84549b;
+ --tone-11: #291b40;
+ --tone-12: #f6e9ff;
+ --tone-13: #3d2156;
+ --tone-14: #ffa7df;
+ --tone-15: #553969;
+ --tone-16: #d3b5e3;
+ --tone-17: #b5a0ca;
+ --tone-18: #65f6ed;
+ --tone-19: #c2add9;
+ --tone-20: #ff72c8;
+ --tone-21: #29122e;
+ --tone-22: #56366e;
+ --tone-23: #c5a7df;
+ --tone-24: #c4a0da;
+ --tone-25: #73f8ee;
+ --tone-26: #1d1430;
+ --tone-27: #76508e;
+ --tone-28: #7df9f0;
+ --tone-29: #e0c5ec;
+ --tone-30: #ffa7df;
+ --tone-31: #130d23;
+ --tone-32: #9863af;
+ --tone-33: #f8ebff;
+ --tone-34: #ff72c8;
+ --tone-35: #ffc28c;
+ --tone-36: #80dbff;
+ --tone-37: #66407e;
+ --tone-38: #bfa2d5;
+ --tone-39: #36234b;
+ --tone-40: #53233e;
+ --tone-41: #ffc5df;
+ --tone-42: #d1b5df;
+ --tone-43: #ff8bd3;
+ --tone-44: #d7bfe8;
+ --tone-45: #c4a3db;
+ --tone-46: #a577b9;
+ --tone-47: #bba0cc;
+ --tone-48: #231737;
+ --tone-49: #76508e;
+ --tone-50: #432354;
+ --tone-51: #ff72c8;
+ --tone-52: #c4a4dc;
+ --tone-53: #9cf9f0;
+}
+
+/* cyberpunk: dark, with 2-pixel edges and a complete palette. */
+:root[data-theme="cyberpunk"] {
+ color-scheme: dark;
+ --edge: 2px;
+ --tone-1: #111316;
+ --tone-2: #f0f1df;
+ --tone-3: #67f4f4;
+ --tone-4: #191c1f;
+ --tone-5: #53593e;
+ --tone-6: #f2ee36;
+ --tone-7: #171b18;
+ --tone-8: #d7db8f;
+ --tone-9: #b3bba4;
+ --tone-10: #7c845c;
+ --tone-11: #292e2c;
+ --tone-12: #e9eedf;
+ --tone-13: #373c22;
+ --tone-14: #f8f34e;
+ --tone-15: #565d43;
+ --tone-16: #c7ceae;
+ --tone-17: #aab59b;
+ --tone-18: #58eded;
+ --tone-19: #bbc7ae;
+ --tone-20: #f2ee36;
+ --tone-21: #171b18;
+ --tone-22: #555e45;
+ --tone-23: #b6c6b7;
+ --tone-24: #b9c6a4;
+ --tone-25: #67f4f4;
+ --tone-26: #1d2326;
+ --tone-27: #727b54;
+ --tone-28: #67f4f4;
+ --tone-29: #d2d8be;
+ --tone-30: #f8f34e;
+ --tone-31: #101719;
+ --tone-32: #88915f;
+ --tone-33: #f0f3db;
+ --tone-34: #f2ee36;
+ --tone-35: #ffba77;
+ --tone-36: #71e4ef;
+ --tone-37: #626e4e;
+ --tone-38: #b9c6a4;
+ --tone-39: #303c35;
+ --tone-40: #512b37;
+ --tone-41: #ffc4cf;
+ --tone-42: #c9d1b3;
+ --tone-43: #f2ee36;
+ --tone-44: #d1d7bc;
+ --tone-45: #b3c1a8;
+ --tone-46: #8c9566;
+ --tone-47: #b5bea4;
+ --tone-48: #222a2c;
+ --tone-49: #727b54;
+ --tone-50: #363e28;
+ --tone-51: #f2ee36;
+ --tone-52: #bac8b4;
+ --tone-53: #83f3ef;
+}
+
+/* Static neon accents: no flashing, motion, or overlays across controls. */
+:root[data-theme="neon-retro"] main {
+ background-image: linear-gradient(#c479ff08 1px, transparent 1px), linear-gradient(90deg, #c479ff08 1px, transparent 1px);
+ background-size: 32px 32px;
+}
+:root[data-theme="neon-retro"] h1 { text-shadow: 0 0 22px #ff72c84d; letter-spacing: 0.02em; }
+:root[data-theme="neon-retro"] .primary { border: 2px solid #ff9cdb; box-shadow: 0 0 16px #ff72c829; }
+:root[data-theme="neon-retro"] .light-row.selected { box-shadow: inset 3px 0 #65f6ed, 0 0 14px #ff72c81a; }
+:root[data-theme="neon-retro"] nav button { border: 2px solid transparent; }
+:root[data-theme="neon-retro"] nav button.chosen { border-color: #b86fe4; }
+:root[data-theme="neon-retro"] button:hover:not(:disabled) { filter: brightness(1.12); }
+
+/* Industrial panels and high-visibility yellow, with cyan secondary accents. */
+:root[data-theme="cyberpunk"] .panel,
+:root[data-theme="cyberpunk"] .light-row,
+:root[data-theme="cyberpunk"] button,
+:root[data-theme="cyberpunk"] input,
+:root[data-theme="cyberpunk"] select,
+:root[data-theme="cyberpunk"] .file,
+:root[data-theme="cyberpunk"] .notice { border-radius: 2px; }
+:root[data-theme="cyberpunk"] h1,
+:root[data-theme="cyberpunk"] h2,
+:root[data-theme="cyberpunk"] .eyebrow,
+:root[data-theme="cyberpunk"] .status { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+:root[data-theme="cyberpunk"] h1 { text-transform: uppercase; letter-spacing: 0.04em; }
+:root[data-theme="cyberpunk"] .primary { border: 2px solid #f2ee36; border-radius: 2px 12px 2px 2px; }
+:root[data-theme="cyberpunk"] .panel { border-top-color: #f2ee36; }
+:root[data-theme="cyberpunk"] .light-row.selected { box-shadow: inset 4px 0 #67f4f4; }
+:root[data-theme="cyberpunk"] nav button { border: 2px solid transparent; }
+:root[data-theme="cyberpunk"] nav button.chosen { border-color: #919847; }
+:root[data-theme="cyberpunk"] button:hover:not(:disabled) { filter: brightness(1.12); }

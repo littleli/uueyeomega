@@ -1,0 +1,6 @@
+ARG BUILDER_IMAGE=localhost/uueyeomega-linux-builder:latest
+FROM ${BUILDER_IMAGE}
+RUN apt-get update && apt-get install -y --no-install-recommends gcc-x86-64-linux-gnu libc6-dev-amd64-cross && rm -rf /var/lib/apt/lists/*
+RUN CARGO_HOME=/usr/local/cargo rustup toolchain install 1.99.0 --profile minimal --no-self-update && CARGO_HOME=/usr/local/cargo rustup target add --toolchain 1.99.0 x86_64-unknown-linux-gnu
+ENV CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=x86_64-linux-gnu-gcc
+CMD ["sh", "-c", "cargo build --locked --release --target x86_64-unknown-linux-gnu -p uueyeomega-desktop && mkdir -p dist/build-input/linux-amd64 && cp target/x86_64-unknown-linux-gnu/release/uueyeomega-desktop dist/build-input/linux-amd64/uueyeomega"]

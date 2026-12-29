@@ -1,0 +1,211 @@
+name: Desktop packages
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      desktop_tests:
+        description: Run expensive nested Linux desktop suites
+        type: boolean
+        default: false
+      windows_desktop:
+        description: Run real Windows UI tests (requires an unlocked Explorer session)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  linux:
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    container: rust:1.99-bookworm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install packaging and runtime libraries
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3 ca-certificates squashfs-tools file dpkg-dev desktop-file-utils xkb-data libxkbcommon0 libxkbcommon-x11-0 libwayland-client0 libx11-6 libxcursor1 libxi6 libxrandr2 libxinerama1 libgl1 libfontconfig1 libfreetype6
+      - name: Test
+        run: cargo test --locked --workspace
+      - name: Package
+        run: ./scripts/package-linux.sh
+      - name: Install and smoke-test the Debian package
+        run: |
+          UUEYEOMEGA_DISPOSABLE_TEST_ENV=1 ./scripts/smoke-linux.sh "$GITHUB_WORKSPACE"/dist/linux/x86_64-unknown-linux-gnu/*.deb
+      - name: Smoke-test the AppImage without FUSE
+        run: ./scripts/smoke-appimage.sh "$GITHUB_WORKSPACE"/dist/linux/x86_64-unknown-linux-gnu/*.AppImage
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: evidence-linux-${{ matrix.arch }}
+          path: |
+            dist/linux/**
+            artifacts/packaging/**
+            artifacts/appimage/**
+          if-no-files-found: error
+      - name: Stage release assets
+        run: |
+          mkdir -p release-assets
+          cp dist/linux/*/*.deb dist/linux/*/*.tar.gz dist/linux/*/*.AppImage release-assets/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-linux-${{ matrix.arch }}
+          path: release-assets/*
+          if-no-files-found: error
+  windows:
+    timeout-minutes: 60
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install project toolchain and NSIS
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy
+          if ($LASTEXITCODE) {throw 'rustup failed'}
+          choco install nsis --yes --no-progress
+          if ($LASTEXITCODE) {throw 'NSIS installation failed'}
+      - name: Test
+        run: cargo test --locked --workspace
+      - name: Package
+        shell: pwsh
+        run: ./scripts/package-windows.ps1
+      - name: Verify executable resources
+        shell: pwsh
+        run: |
+          $zip=Get-ChildItem dist/windows/x86_64-pc-windows-msvc/*.zip | Select-Object -First 1
+          python scripts/verify-windows-package.py $zip.FullName
+          if ($LASTEXITCODE) {throw 'Resource verification failed'}
+      - name: Assemble runnable Windows validation kit
+        run: python scripts/package-windows-validation-kit.py --target x86_64-pc-windows-msvc
+      - name: Native installer, persistence and optional desktop tests
+        shell: pwsh
+        env:
+          UUEYEOMEGA_WINDOWS_DESKTOP: ${{ inputs.windows_desktop }}
+        run: |
+          $setup=Get-ChildItem dist/windows/x86_64-pc-windows-msvc/*-setup.exe | Select-Object -First 1
+          $desktopRequested=$env:UUEYEOMEGA_WINDOWS_DESKTOP -eq 'true'
+          ./scripts/test-windows-native.ps1 -Installer $setup.FullName -Desktop:$desktopRequested
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: UuEyeOmega-windows-msvc-x64
+          path: |
+            dist/windows/**
+            artifacts/packaging/**
+            artifacts/windows-native/**
+            !artifacts/windows-native/**/.venv/**
+          if-no-files-found: error
+      - name: Stage release assets
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory release-assets -Force
+          Copy-Item dist/windows/x86_64-pc-windows-msvc/*-setup.exe release-assets/
+          Copy-Item dist/windows/x86_64-pc-windows-msvc/*.zip release-assets/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-windows-x64
+          path: release-assets/*
+          if-no-files-found: error
+  macos:
+    timeout-minutes: 60
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install project toolchain
+        run: rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy
+      - name: Test
+        run: cargo test --locked --workspace
+      - name: Package optimized app
+        run: |
+          ./scripts/package-macos.sh release
+          codesign --verify --deep --strict dist/UuEyeOmega.app
+          mkdir -p release-assets
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml","rb"))["workspace"]["package"]["version"])')
+          ditto -c -k --sequesterRsrc --keepParent dist/UuEyeOmega.app "release-assets/UuEyeOmega-$version-macos-arm64.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-macos-arm64
+          path: release-assets/*
+          if-no-files-found: error
+  linux-desktop:
+    if: github.event_name == 'workflow_dispatch' && inputs.desktop_tests
+    timeout-minutes: 45
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Installed X11, Wayland, GTK portal and tray lifecycle tests
+        env:
+          CONTAINER_ENGINE: docker
+        run: ./scripts/test-linux-desktop-container.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: UuEyeOmega-linux-desktop-evidence
+          path: artifacts/linux-desktop/run-*/
+          if-no-files-found: error
+  linux-wayland-desktops:
+    if: github.event_name == 'workflow_dispatch' && inputs.desktop_tests
+    timeout-minutes: 45
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Native GNOME and KDE Wayland dialogs, tray and activation
+        env:
+          CONTAINER_ENGINE: docker
+        run: ./scripts/test-wayland-container.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: UuEyeOmega-wayland-desktop-evidence
+          path: artifacts/wayland-desktops/run-*/
+          if-no-files-found: error
+  draft-release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [linux, windows, macos]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Download verified package outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'release-*' --dir release-input
+      - name: Verify version and assemble release manifest
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: python3 scripts/assemble-release.py
+      - name: Create draft pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="docs/releases/$GITHUB_REF_NAME.md"
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft > existing-release.json 2>/dev/null; then
+            python3 -c 'import json; assert json.load(open("existing-release.json"))["isDraft"], "Refusing to modify a published release"'
+            gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --clobber release-assets/*
+          else
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --prerelease --title "UuEyeOmega $GITHUB_REF_NAME preview" --notes-file "$notes" release-assets/*
+          fi

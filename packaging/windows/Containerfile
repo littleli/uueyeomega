@@ -1,0 +1,8 @@
+ARG BUILDER_IMAGE=localhost/uueyeomega-linux-builder:latest
+FROM ${BUILDER_IMAGE}
+RUN apt-get update && apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64 nsis zip && rm -rf /var/lib/apt/lists/*
+RUN CARGO_HOME=/usr/local/cargo rustup toolchain install 1.99.0 --profile minimal --no-self-update && CARGO_HOME=/usr/local/cargo rustup target add --toolchain 1.99.0 x86_64-pc-windows-gnu
+ENV CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=x86_64-w64-mingw32-gcc
+ENV WINDRES=x86_64-w64-mingw32-windres
+ENV AR=x86_64-w64-mingw32-ar
+CMD ["sh", "-c", "cargo build --locked --release --target x86_64-pc-windows-gnu -p uueyeomega-desktop && python3 scripts/package-windows-cross.py"]

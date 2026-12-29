@@ -1,0 +1,5 @@
+FROM docker.io/library/debian:trixie-slim
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends dbus-x11 systemd kwin-wayland plasma-workspace plasma-desktop xdg-desktop-portal xdg-desktop-portal-kde qt6-wayland breeze-icon-theme libgl1-mesa-dri libegl-mesa0 xvfb xauth xdotool imagemagick python3-dbus python3-gi python3-pyatspi at-spi2-core x11-utils procps libcap2-bin gsettings-desktop-schemas libglib2.0-bin gir1.2-gtk-3.0 libfontconfig1 libxkbcommon0 && rm -rf /var/lib/apt/lists/*
+RUN setcap -r /usr/bin/kwin_wayland || true
+ENV UUEYEOMEGA_DISPOSABLE_TEST_ENV=1 LIBGL_ALWAYS_SOFTWARE=1 QT_ACCESSIBILITY=1 QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1
+CMD ["sleep", "infinity"]

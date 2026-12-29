@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=UuEyeOmega
+Comment=Control WiZ lights on your local network
+Exec=uueyeomega
+Icon=local.uueyeomega.rust
+StartupWMClass=local.uueyeomega.rust
+Categories=Utility;
+Terminal=false

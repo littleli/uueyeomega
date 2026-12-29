@@ -1,0 +1,18 @@
+{
+  "appimagetool": {
+    "repository": "AppImage/appimagetool",
+    "release": "continuous",
+    "assets": {
+      "aarch64": {"id": 715388203, "name": "appimagetool-aarch64.AppImage", "sha256": "d6a061996de690434996c2a523eafedd0a23780aaf02d69ce364537e71607e94"},
+      "x86_64": {"id": 715388534, "name": "appimagetool-x86_64.AppImage", "sha256": "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03"}
+    }
+  },
+  "runtime": {
+    "repository": "AppImage/type2-runtime",
+    "release": "continuous",
+    "assets": {
+      "aarch64": {"id": 657373827, "name": "runtime-aarch64", "sha256": "9a72a744d221576c9347ec074243acc5c3c7568896b12714e0e82e9f0bf47900"},
+      "x86_64": {"id": 657374641, "name": "runtime-x86_64", "sha256": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46"}
+    }
+  }
+}
