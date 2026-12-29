@@ -4,6 +4,14 @@ on:
     tags: ['v*']
   workflow_dispatch:
     inputs:
+      prepare_release:
+        description: Assemble a draft pre-release after all package jobs pass
+        type: boolean
+        default: false
+      release_tag:
+        description: Version tag matching Cargo.toml
+        type: string
+        default: v0.1.0
       desktop_tests:
         description: Run expensive nested Linux desktop suites
         type: boolean
@@ -27,23 +35,30 @@ jobs:
             arch: arm64
     runs-on: ${{ matrix.runner }}
     container: rust:1.99-bookworm
+    env:
+      UUEYEOMEGA_MAINTAINER: Aleš Najmann <544082+littleli@users.noreply.github.com>
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
       - name: Install packaging and runtime libraries
         run: |
           apt-get update
           apt-get install -y --no-install-recommends python3 ca-certificates squashfs-tools file dpkg-dev desktop-file-utils xkb-data libxkbcommon0 libxkbcommon-x11-0 libwayland-client0 libx11-6 libxcursor1 libxi6 libxrandr2 libxinerama1 libgl1 libfontconfig1 libfreetype6
       - name: Test
-        run: cargo test --locked --workspace
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+          cargo test --locked --workspace
+          python3 scripts/check-doc-links.py
       - name: Package
         run: ./scripts/package-linux.sh
       - name: Install and smoke-test the Debian package
         run: |
-          UUEYEOMEGA_DISPOSABLE_TEST_ENV=1 ./scripts/smoke-linux.sh "$GITHUB_WORKSPACE"/dist/linux/x86_64-unknown-linux-gnu/*.deb
+          UUEYEOMEGA_DISPOSABLE_TEST_ENV=1 ./scripts/smoke-linux.sh "$GITHUB_WORKSPACE"/dist/linux/$(uname -m)-unknown-linux-gnu/*.deb
       - name: Smoke-test the AppImage without FUSE
-        run: ./scripts/smoke-appimage.sh "$GITHUB_WORKSPACE"/dist/linux/x86_64-unknown-linux-gnu/*.AppImage
+        run: ./scripts/smoke-appimage.sh "$GITHUB_WORKSPACE"/dist/linux/$(uname -m)-unknown-linux-gnu/*.AppImage
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: evidence-linux-${{ matrix.arch }}
@@ -68,6 +83,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
@@ -127,6 +143,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
       - name: Install project toolchain
         run: rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy
       - name: Test
@@ -151,6 +171,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
       - name: Installed X11, Wayland, GTK portal and tray lifecycle tests
         env:
           CONTAINER_ENGINE: docker
@@ -169,6 +190,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
       - name: Native GNOME and KDE Wayland dialogs, tray and activation
         env:
           CONTAINER_ENGINE: docker
@@ -180,8 +202,10 @@ jobs:
           path: artifacts/wayland-desktops/run-*/
           if-no-files-found: error
   draft-release:
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/') || (github.event_name == 'workflow_dispatch' && inputs.prepare_release)
     needs: [linux, windows, macos]
+    env:
+      RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.release_tag }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -190,22 +214,30 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
       - name: Download verified package outputs
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'release-*' --dir release-input
       - name: Verify version and assemble release manifest
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
         run: python3 scripts/assemble-release.py
+      - name: Create or verify exact-source tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/commits/$RELEASE_TAG" --jq .sha > tag-sha.txt 2>/dev/null; then
+            test "$(cat tag-sha.txt)" = "$GITHUB_SHA"
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$RELEASE_TAG" -f "sha=$GITHUB_SHA"
+          fi
       - name: Create draft pre-release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          notes="docs/releases/$GITHUB_REF_NAME.md"
-          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft > existing-release.json 2>/dev/null; then
+          notes="docs/releases/$RELEASE_TAG.md"
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft > existing-release.json 2>/dev/null; then
             python3 -c 'import json; assert json.load(open("existing-release.json"))["isDraft"], "Refusing to modify a published release"'
-            gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --clobber release-assets/*
+            gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --clobber release-assets/*
           else
-            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --prerelease --title "UuEyeOmega $GITHUB_REF_NAME preview" --notes-file "$notes" release-assets/*
+            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --prerelease --title "UuEyeOmega $RELEASE_TAG preview" --notes-file "$notes" release-assets/*
           fi

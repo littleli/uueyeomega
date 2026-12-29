@@ -12,6 +12,7 @@
 - [Contributing](../CONTRIBUTING.md): checks and documentation conventions.
 - [Build and run](development/BUILDING.md): prerequisites, Cargo commands, offline inspection and diagnostics.
 - [Architecture](development/ARCHITECTURE.md): workspace, state, identity, transport and shell.
+- [GitHub builds and releases](development/GITHUB_RELEASES.md): workflows and draft-first publication.
 - [GitHub/release proposal](development/GITHUB_RELEASE_PLAN.md): repository import, CI matrix and draft releases.
 - [Packaging](development/PACKAGING.md): native/container packaging scripts and release tooling.
 - [AppImage details](development/APPIMAGE.md): bundled libraries, generation and format checks.

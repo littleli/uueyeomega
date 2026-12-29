@@ -41,6 +41,8 @@ Section "Install"
  IfErrors install_failed
  File "${SOURCE_DIR}\UuEyeOmega.exe"
  IfErrors install_failed
+ File "${SOURCE_DIR}\LICENSE.txt"
+ IfErrors install_failed
  WriteUninstaller "$INSTDIR\Uninstall.exe"
  IfErrors install_failed
  CreateDirectory "$SMPROGRAMS\UuEyeOmega"
@@ -71,6 +73,7 @@ uninstall_abort:
  SetErrorLevel 2
  Abort
 uninstall_files_removed:
+ Delete "$INSTDIR\LICENSE.txt"
  Delete "$SMPROGRAMS\UuEyeOmega\UuEyeOmega.lnk"
  RMDir "$SMPROGRAMS\UuEyeOmega"
  Delete "$INSTDIR\Uninstall.exe"

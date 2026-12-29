@@ -1,6 +1,6 @@
 # Proposed GitHub repository and releases
 
-This records the approved plan. Public repository creation, MIT licensing (Aleš Najmann) and a draft v0.1.0 pre-release were authorized; see workflow results for execution status. The local project is not yet a Git repository. The authenticated GitHub account is `littleli`; `littleli/uueyeomega` returned 404 during the readiness check. No remote repository, branch, tag or release was created.
+This records the approved plan. Public repository creation, MIT licensing (Aleš Najmann) and a draft v0.1.0 pre-release were authorized; see workflow results for execution status. At the readiness check the local project was not yet a Git repository. The public repository and initial import have since been created; [current release procedure](GITHUB_RELEASES.md) documents the implemented workflow. The authenticated GitHub account is `littleli`; `littleli/uueyeomega` returned 404 during the readiness check. No remote repository, branch, tag or release was created.
 
 ## Repository
 
